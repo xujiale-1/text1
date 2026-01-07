@@ -1,0 +1,41 @@
+﻿<Window x:Class="text1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:esri="http://schemas.esri.com/arcgis/runtime/2013"
+        Title="文博南京智慧导览系统"
+        WindowState="Maximized">
+
+    <Grid>
+        <!-- 定义两列：左侧功能区，中间分割条，右侧地图 -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" MinWidth="200"/>
+            <!-- 左侧功能区，初始宽度300，可缩小至200 -->
+            <ColumnDefinition Width="5"/>
+            <!-- 这是分割条占用的列 -->
+            <ColumnDefinition Width="*"/>
+            <!-- 右侧地图，占满剩余空间 -->
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== 左侧功能区 (放在第0列) ===== -->
+        <!-- 先只用一个Border作为简单容器，里面是空的，以后往里加内容 -->
+        <Border Grid.Column="0" BorderBrush="LightGray" BorderThickness="0,0,1,0">
+            <Grid Background="WhiteSmoke">
+                <!-- 这里暂时是空的，以后添加的所有控件（标题、搜索框等）都会放在这个Grid里 -->
+            </Grid>
+        </Border>
+
+        <!-- ===== 可拖动的分割条 (放在第1列) ===== -->
+        <!-- 这是关键控件：允许用户用鼠标调整左右分区大小 -->
+        <GridSplitter Grid.Column="1"
+                      Width="5"
+                      HorizontalAlignment="Stretch"
+                      Background="LightGray"
+                      Cursor="SizeWE"/>
+        <!-- 鼠标悬停时显示左右调整光标 -->
+
+        <!-- ===== 右侧地图区 (放在第2列) ===== -->
+        <Grid Grid.Column="2">
+            <esri:MapView x:Name="MyMapView"/>
+        </Grid>
+    </Grid>
+</Window>
